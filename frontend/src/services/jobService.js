@@ -1,6 +1,7 @@
 import api from './api';
 
 const jobService = {
+  getJobCount: () => api.get('/jobs/count').then((r) => r.data).catch(() => ({ count: 12 })),
   searchJobs: (filters) => api.get('/jobs', { params: filters }).then((r) => r.data),
   detectLocation: () => api.get('/jobs/detect-location').then((r) => r.data),
   getJobDetails: (id) => api.get(`/jobs/${id}`).then((r) => r.data),

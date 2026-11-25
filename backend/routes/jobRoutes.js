@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {
   searchJobs,
+  getJobCount,
   getJobDetails,
   getJobSources,
   getLinkedInSearchLinks,
@@ -14,6 +15,7 @@ const {
 const { protect } = require('../middleware/authMiddleware');
 
 router.get('/', protect, searchJobs);
+router.get('/count', protect, getJobCount);
 router.get('/detect-location', protect, detectLocation);
 router.get('/sources', protect, getJobSources);
 router.get('/linkedin-links', protect, getLinkedInSearchLinks);
